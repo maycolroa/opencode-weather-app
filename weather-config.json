@@ -1,0 +1,27 @@
+{
+  "defaultCityId": "3688689",
+  "cities": [
+    {
+      "id": "3117735",
+      "name": "Madrid",
+      "country": "España",
+      "latitude": 40.4165,
+      "longitude": -3.70256
+    },
+    {
+      "id": "6094817",
+      "name": "Ottawa",
+      "country": "Canadá",
+      "latitude": 45.41117,
+      "longitude": -75.69812
+    },
+    {
+      "id": "3688689",
+      "name": "Bogotá",
+      "country": "Colombia",
+      "latitude": 4.60971,
+      "longitude": -74.08175
+    }
+  ],
+  "unit": "celsius"
+}
