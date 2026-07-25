@@ -30,6 +30,7 @@ bun init
 ```
 
 ### Ejemplo del menú
+
 Esta es la apariencia que deseamos crear
 
 ```bash
