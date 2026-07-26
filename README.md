@@ -1,39 +1,68 @@
 ## Weather CLI APP
 
-El objetivo de esta aplicación es que creemos una aplicación de consola que pida que ingresemos la ciudad, Al final, generaremos un binario ejecutable.
+Aplicación de consola que muestra el clima de ciudades usando OpenMeteo. Se compila a un binario ejecutable standalone.
 
-### Opciones:
+### Opciones del menú
 
-- Ingresar el nombre de una ciudad.
-- Guardar la ciudad por defecto.
-- Registrar varias otras ciudades para buscar el clima en esas otras ciudades.
+1. Ver clima de la ciudad default
+2. Ver clima de todas las ciudades registradas
+3. Buscar y agregar ciudad (soporta ciudades ambiguas)
+4. Eliminar ciudad
+5. Establecer ciudad default
+8. Ajustes (°C / °F)
+9. Salir
 
-## Stack
+### Stack
 
-- Bun.js
-- OpenMeteo
+- Bun.js + TypeScript (ESM)
+- OpenMeteo API (geocoding + forecast, sin API key)
+- Colores ANSI (TTY-aware, respeta `NO_COLOR`)
 
-## Ejemplo de petición http:
-
-1. Paso 1: Geocoding API.
-2. Paso 2: OpenMeteo API.
-
-```
-https://geocoding-api.open-meteo.com/v1/search?name=Ottawa&count=1&language=es&format=json
-https://api.open-meteo.com/v1/forecast?latitude=45.41117&longitude=-75.69812&current=temperature_2m
-```
-
-## Inicializar proyecto
+### Inicializar proyecto
 
 ```bash
-bun init
+bun install
+```
+
+### Ejecutar
+
+```bash
+bun run index.ts
+```
+
+### Ejecutar tests
+
+```bash
+bun test
+```
+
+### Compilar binario
+
+```bash
+bun run build
+```
+
+El binario generado se llama `weather` (o `weather.exe` en Windows).
+
+### Configuración
+
+La configuración se guarda automáticamente en:
+- Linux/macOS: `~/.config/weather-cli/weather-config.json`
+- Windows: `%APPDATA%/weather-cli/weather-config.json`
+
+### Ejemplo de API
+
+```bash
+# Geocoding (hasta 5 resultados)
+https://geocoding-api.open-meteo.com/v1/search?name=Buenos+Aires&count=5&language=es&format=json
+
+# Forecast
+https://api.open-meteo.com/v1/forecast?latitude=-34.6037&longitude=-58.3816&current=temperature_2m
 ```
 
 ### Ejemplo del menú
 
-Esta es la apariencia que deseamos crear
-
-```bash
+```
 ════════════════════════════════════════
          WEATHER CLI
 ════════════════════════════════════════
@@ -45,5 +74,5 @@ Esta es la apariencia que deseamos crear
   8. Ajustes (°C)
   9. Salir
 ════════════════════════════════════════
-  Selecciona una opción: 5
+  Selecciona una opcion:
 ```

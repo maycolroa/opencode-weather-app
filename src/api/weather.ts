@@ -1,10 +1,11 @@
-import type { ForecastResponse, City } from "./types.ts";
+import type { ForecastResponse, City, WeatherResult } from "../types/index.ts";
+import { FORECAST_API_URL } from "../utils/constants.ts";
 
 export async function fetchWeather(
   city: City,
   unit: "celsius" | "fahrenheit"
-): Promise<{ temperature: number; unitLabel: string } | null> {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m&temperature_unit=${unit}`;
+): Promise<WeatherResult | null> {
+  const url = `${FORECAST_API_URL}?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m&temperature_unit=${unit}`;
 
   try {
     const res = await fetch(url);
